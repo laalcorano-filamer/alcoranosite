@@ -15,6 +15,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 toast.style.display = 'none';
             }, 500);
 
-        }, 6000);
+        }, 3000);
     }
 });

@@ -1,14 +1,12 @@
-
 <div x-data="{ sidebarIsOpen: false }" class="relative flex w-full flex-col md:flex-row">
-    <!-- This allows screen readers to skip the sidebar and go directly to the main content. -->
     <a class="sr-only" href="#main-content">skip to the main content</a>
     
-    <!-- dark overlay for when the sidebar is open on smaller screens  -->
-    <div x-cloak x-show="sidebarIsOpen" class="fixed inset-0 z-20 bg-neutral-950/10 backdrop-blur-xs md:hidden" aria-hidden="true" x-on:click="sidebarIsOpen = false" x-transition.opacity ></div>
+    <!-- dark overlay -->
+    <div id="overlay" class="hidden fixed inset-0 z-20 bg-neutral-950/10 backdrop-blur-xs md:hidden" aria-hidden="true" onclick="toggleSidebar(false)"></div>
 
-    <nav x-cloak class="fixed left-0 z-30 flex h-svh w-60 shrink-0 flex-col border-r border-neutral-300 bg-neutral-50 p-4 transition-transform duration-300 md:w-64 md:translate-x-0 md:relative dark:border-neutral-700 dark:bg-neutral-900" x-bind:class="sidebarIsOpen ? 'translate-x-0' : '-translate-x-60'" aria-label="sidebar navigation">
-    
-        <!-- logo -->
+    <!-- sidebar -->
+    <nav id="sidebar" class="fixed left-0 z-30 flex h-svh w-60 shrink-0 flex-col border-r border-neutral-300 bg-neutral-50 p-4 transition-transform duration-300 md:w-64 md:translate-x-0 md:relative dark:border-neutral-700 dark:bg-neutral-900 -translate-x-60" aria-label="sidebar navigation">
+
         <a href="#" class="ml-2 w-fit text-2xl font-bold text-neutral-900 dark:text-white mb-6">
             <span class="sr-only">homepage</span>
             <span class="font-['Helvetica','Arial',sans-serif] text-2xl font-bold tracking-tighter text-neutral-900 dark:text-white">
@@ -55,7 +53,7 @@
         <nav class="sticky top-0 z-10 flex items-center justify-between border-b border-neutral-300 bg-neutral-50 px-4 py-2 dark:border-neutral-700 dark:bg-neutral-900" aria-label="top navibation bar">
 
             <!-- sidebar toggle button for small screens  -->
-            <button type="button" class="md:hidden inline-block text-neutral-600 dark:text-neutral-300" x-on:click="sidebarIsOpen = true">
+            <button type="button" class="md:hidden inline-block text-neutral-600 dark:text-neutral-300" onclick="toggleSidebar(true)">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-5" aria-hidden="true">
                     <path d="M0 3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm5-1v12h9a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1zM4 2H2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2z"/>
                 </svg>
@@ -64,8 +62,7 @@
 
             <!-- breadcrumbs  -->
            <div class="grow"></div>  
-
-           
+                     
             <!-- Profile Menu  -->
             <div class="flex items-center gap-2 p-2">
                 <!-- Default profile icon -->
@@ -85,6 +82,19 @@
         <!-- main content  -->
         <div id="main-content" class="p-4">
             <div class="overflow-y-auto">
-                <!-- Add main content here  -->
             </div>
-        </div>
+<script>
+  function toggleSidebar(open) {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    if (open) {
+      sidebar.classList.remove('-translate-x-60');
+      sidebar.classList.add('translate-x-0');
+      overlay.classList.remove('hidden');
+    } else {
+      sidebar.classList.remove('translate-x-0');
+      sidebar.classList.add('-translate-x-60');
+      overlay.classList.add('hidden');
+    }
+  }
+</script>
